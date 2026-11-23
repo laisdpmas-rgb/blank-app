@@ -18,7 +18,7 @@ function defaultState() {
   const days = {};
   for (let i = 1; i <= 9; i++) days[i] = { done: false, doneAt: null, personal: '' };
   return {
-    version: 1,
+    version: 2,
     days,
     sessions: {},
     lastActive: null,
@@ -29,29 +29,43 @@ function defaultState() {
       spacious: false,
       clean: false,
       jaculatoria: true,
-      rosary: 'ave', // novena: 'ave' (terço tradicional), 'jaculatoria' (terço da Medalha) ou 'nenhum'
-      tercoRosary: 'ave', // terço avulso: 'ave' ou 'jaculatoria'
+      rosary: 'medalha', // novena: 'medalha' (com o Terço da Medalha Milagrosa) ou 'nenhum'
       wakeLock: true
     }
   };
 }
 
 function loadState() {
-  const base = defaultState();
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return base;
-    const saved = JSON.parse(raw);
-    return {
+    return raw ? normalizeState(JSON.parse(raw)) : defaultState();
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function normalizeState(saved) {
+  const base = defaultState();
+  {
+    const st = {
       ...base,
       ...saved,
+      version: 2,
       days: { ...base.days, ...(saved.days || {}) },
       sessions: saved.sessions || {},
       intentions: Array.isArray(saved.intentions) ? saved.intentions : [],
       settings: { ...base.settings, ...(saved.settings || {}) }
     };
-  } catch (e) {
-    return base;
+    // Migração v1 -> v2: o terço da novena passou a ser o Terço da Medalha (sem mistérios)
+    if (st.settings.rosary !== 'nenhum') st.settings.rosary = 'medalha';
+    delete st.settings.tercoRosary;
+    for (const s of Object.values(st.sessions)) {
+      if (s.mode === 'novena') {
+        if (s.rosary !== 'nenhum') s.rosary = 'medalha';
+        if (!saved.version || saved.version < 2) { s.step = 0; s.counts = {}; }
+      } else if (s.rosary === 'jaculatoria') s.rosary = 'ave';
+    }
+    return st;
   }
 }
 
@@ -59,13 +73,67 @@ let state = loadState();
 let storageOk = true;
 
 function save() {
+  state.savedAt = new Date().toISOString();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     storageOk = true;
   } catch (e) {
-    if (storageOk) toast('Não foi possível salvar neste navegador (modo privado?). O progresso pode se perder ao fechar.');
+    if (storageOk && !cloudRef) toast('Não foi possível salvar neste navegador (modo privado?). O progresso pode se perder ao fechar.');
     storageOk = false;
   }
+  pushCloud();
+}
+
+/* No artefato do Claude, o armazenamento do navegador pode ser apagado entre
+   uma abertura e outra (sobretudo no app do celular). Por isso guardamos também
+   uma cópia na área privada da pessoa (data/users/<id>), que só ela lê. */
+let cloudRef = null;
+let cloudBusy = false;
+let cloudDirty = false;
+
+async function pushCloud() {
+  if (!cloudRef) return;
+  if (cloudBusy) { cloudDirty = true; return; }
+  cloudBusy = true;
+  try {
+    await cloudRef.set({ state: JSON.stringify(state), savedAt: state.savedAt });
+  } catch (e) { /* segue salvo no navegador; tenta de novo no próximo salvamento */ }
+  cloudBusy = false;
+  if (cloudDirty) { cloudDirty = false; pushCloud(); }
+}
+
+/* Junta duas cópias: a mais recente vence, mas um dia concluído nunca se perde. */
+function mergeStates(a, b) {
+  const [newer, older] = (a.savedAt || '') >= (b.savedAt || '') ? [a, b] : [b, a];
+  const out = normalizeState(JSON.parse(JSON.stringify(newer)));
+  for (let i = 1; i <= 9; i++) {
+    const o = older.days && older.days[i];
+    if (o && o.done && !out.days[i].done) out.days[i] = { ...out.days[i], done: true, doneAt: o.doneAt };
+  }
+  return out;
+}
+
+async function initCloud() {
+  if (!EMBED || !window.claude || !window.claude.use) return;
+  try {
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    const id = db && user ? await user.id() : null;
+    if (!id) return;
+    const ref = db.doc('data/users/' + id + '/novena');
+    const snap = await ref.get();
+    const remote = snap.exists && snap.data() && snap.data().state ? normalizeState(JSON.parse(snap.data().state)) : null;
+    cloudRef = ref;
+    if (remote) {
+      const merged = mergeStates(state, remote);
+      const changed = JSON.stringify(merged) !== JSON.stringify(state);
+      state = merged;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* só nuvem */ }
+      if (changed) { applySettings(); render(); }
+      if ((remote.savedAt || '') !== (state.savedAt || '') || changed) pushCloud();
+    } else {
+      pushCloud();
+    }
+  } catch (e) { /* sem nuvem: continua só com o navegador */ }
 }
 
 /* ---------------------------------------------------------
@@ -143,24 +211,45 @@ const ORNAMENT = `<svg class="ornament" viewBox="0 0 160 20" aria-hidden="true" 
    3. Sequência do modo guiado (novena + terço)
    --------------------------------------------------------- */
 const ROSARY_OPTIONS = [
-  ['nenhum', 'Só a novena', 'Sem o terço.'],
-  ['ave', 'Novena com terço', 'Terço tradicional, com as Ave-Marias.'],
-  ['jaculatoria', 'Novena com terço da Medalha', 'Em cada conta, a jaculatória “Ó Maria concebida sem pecado” no lugar da Ave-Maria.']
+  ['medalha', 'Novena com o Terço da Medalha', 'Meditação do dia e o terço próprio da Medalha Milagrosa.'],
+  ['nenhum', 'Só a novena', 'Sem o terço: Súplica e três Ave-Marias, cada uma com “Ó Maria concebida sem pecado”.']
 ];
-const TERCO_OPTIONS = [
-  ['ave', 'Terço tradicional', 'Com as Ave-Marias.'],
-  ['jaculatoria', 'Terço da Medalha', ROSARY_OPTIONS[2][2]]
-];
+
+/* Terço da Medalha Milagrosa (devoção popular): sem mistérios e sem Ave-Marias nas dezenas.
+   Cruz: oração inicial · 1ª conta grande: Pai-Nosso · 3 contas pequenas: “Ó Maria concebida sem pecado”
+   5 dezenas: conta grande (invocação) + 10 pequenas (invocação) · medalha: Súplica e oração final */
+function medalhaSteps(steps, { withSign }) {
+  const sec = 'Terço da Medalha · Abertura';
+  if (withSign) steps.push({ id: 'm-sinal', kind: 'prayer', p: 'sinal', section: sec, seg: 0, bead: 'Na cruz' });
+  steps.push({ id: 'm-inicial', kind: 'prayer', p: 'medInicial', section: sec, seg: 0, bead: 'Na cruz' });
+  steps.push({ id: 'm-pn', kind: 'prayer', p: 'painosso', section: sec, seg: 0, bead: 'Primeira conta grande' });
+  steps.push({
+    id: 'm-tres', kind: 'count', p: 'jacmaria', unit: 'Invocação', total: 3, section: sec, seg: 0,
+    bead: 'Três contas pequenas', title: 'Três invocações', doneText: 'Três invocações rezadas',
+    intro: 'Em cada uma das três contas pequenas, reze a invocação e apresente a graça que deseja.'
+  });
+  for (let d = 0; d < 5; d++) {
+    const s = `${ORDF[d]} dezena`;
+    steps.push({ id: `m-g${d}`, kind: 'prayer', p: 'invGrande', section: s, seg: d + 1, bead: `Conta grande · ${s}` });
+    steps.push({
+      id: `m-p${d}`, kind: 'count', p: 'invPequena', unit: 'Invocação', total: 10, section: s, seg: d + 1,
+      bead: `Dez contas pequenas · ${s}`, title: 'Dez invocações', doneText: 'Dezena completa'
+    });
+  }
+  steps.push({ id: 'm-suplica', kind: 'prayer', p: 'suplica', section: 'Encerramento do Terço', seg: 6, bead: 'Na medalha' });
+}
 
 function buildSteps(session) {
   const steps = [];
-  const rosary = session.rosary || 'ave';
-  if (rosary === 'nenhum') {
-    steps.push({ id: 'sinal-ini', kind: 'prayer', p: 'sinal', section: 'Abertura', seg: 0 });
-    steps.push({ id: 'espirito', kind: 'prayer', p: 'espirito', section: 'Abertura', seg: 0 });
-    novenaSteps(session, steps);
-    return closingStep(steps);
+  if (session.mode === 'tmedalha') {
+    medalhaSteps(steps, { withSign: true });
+    steps.push({ id: 'sinal-fim', kind: 'prayer', section: 'Encerramento do Terço', seg: 6, title: 'Sinal da Cruz',
+      custom: ['(Para encerrar, faça o sinal da cruz.)', 'Em nome do Pai, e do Filho, e do Espírito Santo. Amém.'] });
+    return steps;
   }
+  if (session.mode === 'novena') return novenaSteps(session, steps);
+
+  /* Terço Mariano (Rosário), à parte da novena */
   const sec = 'Abertura do Terço';
   steps.push({ id: 'sinal-ini', kind: 'prayer', p: 'sinal', section: sec, seg: 0 });
   steps.push({ id: 'espirito', kind: 'prayer', p: 'espirito', section: sec, seg: 0 });
@@ -169,7 +258,7 @@ function buildSteps(session) {
   steps.push({ id: 'painosso-ini', kind: 'prayer', p: 'painosso', section: sec, seg: 0 });
   steps.push({
     id: 'ave-ini', kind: 'count', p: 'avemaria', total: 3, section: sec, seg: 0,
-    title: 'Três Ave-Marias',
+    title: 'Três Ave-Marias', doneText: 'Três Ave-Marias rezadas',
     intro: 'Rezamos três Ave-Marias pedindo o aumento da fé, da esperança e da caridade.',
     labels: ['Fé', 'Esperança', 'Caridade']
   });
@@ -180,37 +269,41 @@ function buildSteps(session) {
     const s = `${ORDINALS[d]} ${set.singular}`;
     steps.push({ id: `mist-${d}`, kind: 'mystery', decade: d, section: s, seg: d + 1 });
     steps.push({ id: `pn-${d}`, kind: 'prayer', p: 'painosso', section: s, seg: d + 1 });
-    steps.push(rosary === 'jaculatoria'
-      ? { id: `ave-${d}`, kind: 'count', p: 'jacmaria', unit: 'Jaculatória', total: 10, section: s, seg: d + 1, title: 'Dez jaculatórias' }
-      : { id: `ave-${d}`, kind: 'count', p: 'avemaria', total: 10, section: s, seg: d + 1, title: 'Dez Ave-Marias' });
+    steps.push({ id: `ave-${d}`, kind: 'count', p: 'avemaria', total: 10, section: s, seg: d + 1, title: 'Dez Ave-Marias', doneText: 'Dezena completa' });
     steps.push({ id: `gl-${d}`, kind: 'prayer', p: 'gloria', section: s, seg: d + 1 });
     steps.push({ id: `jac-${d}`, kind: 'prayer', p: 'jaculatoria', section: s, seg: d + 1, optional: 'jaculatoria' });
   }
-
   steps.push({ id: 'salve', kind: 'prayer', p: 'salve', section: 'Encerramento do Terço', seg: 6 });
-  if (session.mode === 'novena') novenaSteps(session, steps);
   return closingStep(steps);
 }
 
+/* Novena: Sinal da Cruz, Espírito Santo, contrição, meditação do dia, intenção,
+   depois o Terço da Medalha (ou, sem terço, a Súplica e três Ave-Marias), Glória e saudações finais. */
 function novenaSteps(session, steps) {
-  {
-    const sn = `Novena · Dia ${session.day}`;
-    steps.push({ id: 'contricao', kind: 'prayer', p: 'contricao', section: sn, seg: 6 });
-    steps.push({
-      id: 'meditacao', kind: 'prayer', section: sn, seg: 6,
-      title: `Meditação do dia · ${DAYS[session.day - 1].meditationTitle}`,
-      custom: [DAYS[session.day - 1].meditation]
-    });
+  const sn = `Novena · Dia ${session.day}`;
+  const day = DAYS[session.day - 1];
+  steps.push({ id: 'sinal-ini', kind: 'prayer', p: 'sinal', section: sn, seg: 0 });
+  steps.push({ id: 'espirito', kind: 'prayer', p: 'espirito', section: sn, seg: 0 });
+  steps.push({ id: 'contricao', kind: 'prayer', p: 'contricao', section: sn, seg: 0 });
+  steps.push({
+    id: 'meditacao', kind: 'prayer', section: sn, seg: 0,
+    title: `Meditação do dia · ${day.meditationTitle}`,
+    custom: [day.meditation]
+  });
+  steps.push({ id: 'intencao', kind: 'intention', section: sn, seg: 0, title: 'Intenção do dia' });
+  if (session.rosary === 'nenhum') {
     steps.push({ id: 'suplica', kind: 'prayer', p: 'suplica', section: sn, seg: 6 });
-    steps.push({ id: 'intencao', kind: 'intention', section: sn, seg: 6, title: 'Intenção do dia' });
     steps.push({
-      id: 'ave-nov', kind: 'count', p: 'avemaria', total: 3, section: sn, seg: 6,
-      title: 'Três Ave-Marias',
-      intro: 'Rezamos três Ave-Marias a Nossa Senhora das Graças.'
+      id: 'ave-nov', kind: 'count', p: 'avemaria', also: 'jacmaria', total: 3, section: sn, seg: 6,
+      title: 'Três Ave-Marias', doneText: 'Três Ave-Marias rezadas',
+      intro: 'Reze três Ave-Marias. Depois de cada uma, a jaculatória “Ó Maria concebida sem pecado”.'
     });
-    steps.push({ id: 'jacmaria', kind: 'prayer', p: 'jacmaria', section: sn, seg: 6 });
-    steps.push({ id: 'final', kind: 'prayer', p: 'final', section: sn, seg: 6 });
+  } else {
+    medalhaSteps(steps, { withSign: false });
   }
+  steps.push({ id: 'gloria-fim', kind: 'prayer', p: 'gloria', section: 'Encerramento', seg: 6 });
+  steps.push({ id: 'saudacoes', kind: 'prayer', p: 'saudacoes', section: 'Encerramento', seg: 6 });
+  return closingStep(steps);
 }
 
 function closingStep(steps) {
@@ -283,7 +376,7 @@ function settingsControls(context) {
   ${toggleRow('spacious', 'Texto mais espaçado', 'Aumenta o espaço entre linhas e parágrafos.')}
   ${toggleRow('clean', 'Tela de oração limpa', 'Esconde informações extras durante a oração.')}
   ${context === 'flow' ? `<div class="setting"><button class="btn btn-secondary btn-block" data-action="fullscreen">Ler em tela cheia</button></div>` : ''}
-  ${context !== 'flow' ? toggleRow('jaculatoria', 'Jaculatória de Fátima', 'Rezar a jaculatória após cada Glória ao Pai.') : ''}
+  ${context !== 'flow' ? toggleRow('jaculatoria', 'Jaculatória de Fátima', 'Rezar a jaculatória após cada Glória ao Pai, no Terço Mariano.') : ''}
   ${context !== 'flow' ? toggleRow('wakeLock', 'Manter a tela acesa ao rezar', 'Evita que a tela apague no meio da oração (se o aparelho permitir).') : ''}
   `;
 }
@@ -485,7 +578,7 @@ function viewHome() {
   if (last) {
     const steps = buildSteps(last);
     const step = steps[Math.min(last.step, steps.length - 1)];
-    const where = last.mode === 'novena' ? `Dia ${last.day}` : 'Terço Mariano';
+    const where = last.mode === 'novena' ? `Dia ${last.day}` : (last.mode === 'tmedalha' ? 'Terço da Medalha' : 'Terço Mariano');
     resumeHint = `${where} · ${stepShortName(step, last)}`;
   } else if (cur) {
     resumeHint = `Dia ${cur} · ${DAYS[cur - 1].title}`;
@@ -521,6 +614,7 @@ function viewHome() {
     </section>
     <div class="actions">${actions}</div>
     <nav class="home-links" aria-label="Outras áreas">
+      <a href="#terco-medalha" class="home-link"><span class="hl-icon" aria-hidden="true">${ICONS.rosary}</span><span>Terço da Medalha</span></a>
       <a href="#terco" class="home-link"><span class="hl-icon" aria-hidden="true">${ICONS.rosary}</span><span>Terço Mariano</span></a>
       <a href="#intencoes" class="home-link"><span class="hl-icon" aria-hidden="true">${ICONS.heart}</span><span>Minhas intenções</span></a>
       <a href="#oracoes" class="home-link"><span class="hl-icon" aria-hidden="true">${ICONS.book}</span><span>Orações</span></a>
@@ -612,26 +706,27 @@ function viewDay(n) {
     <p class="eyebrow">Dia ${n} de 9 ${st.done ? '· <span class="done-text">Concluído ✓</span>' : ''}</p>
     <h1 tabindex="-1">${esc(d.title)}</h1>
     ${ORNAMENT}
+    <section class="card card-accent">
+      <h2 class="card-title">Meditação do dia · ${esc(d.meditationTitle)}</h2>
+      <p>${esc(d.meditation)}</p>
+      <p class="hint">Meditação tradicional da novena. Ela também aparece durante a oração.</p>
+    </section>
     <blockquote class="verse"><p>“${esc(d.verse.text)}”</p><cite>${esc(d.verse.ref)}</cite></blockquote>
     <section class="card">
-      <h2 class="card-title">Reflexão</h2>
+      <h2 class="card-title">Reflexão complementar</h2>
       <p>${esc(d.reflection)}</p>
     </section>
-    <section class="card card-accent">
+    <section class="card">
       <h2 class="card-title">Intenção do dia</h2>
       <p>${esc(d.intention)}</p>
+      <p class="note">Reflexão e intenção são textos do aplicativo, para acompanhar o dia. Não fazem parte das orações tradicionais.</p>
     </section>
-    <details class="card">
-      <summary class="card-title">Meditação da novena · ${esc(d.meditationTitle)}</summary>
-      <p>${esc(d.meditation)}</p>
-      <p class="hint">Ela também aparece durante a oração.</p>
-    </details>
     <section class="card">
       <label class="card-title" for="personal">Minha intenção pessoal <span class="optional">(opcional)</span></label>
       <textarea id="personal" rows="3" data-input="personal" data-day="${n}" placeholder="Escreva aqui, se quiser, o que deseja confiar a Nossa Senhora hoje.">${esc(st.personal)}</textarea>
       <p class="hint saved-hint" aria-live="polite"></p>
     </section>
-    ${session ? sessionSummary(session) : rosaryChoice() + (state.settings.rosary === 'nenhum' ? '' : mysterySelector(selected, auto))}
+    ${session ? sessionSummary(session) : rosaryChoice()}
     <div class="actions sticky-actions">${actions}</div>
   </main>`;
 }
@@ -648,11 +743,11 @@ function rosaryChoice(key = 'rosary', options = ROSARY_OPTIONS, label = 'Como re
 }
 
 function sessionSummary(session) {
-  const opt = ROSARY_OPTIONS.find(o => o[0] === (session.rosary || 'ave'));
-  return `<p class="hint">Oração em andamento: <b>${opt[1]}</b>${session.rosary === 'nenhum' ? '' : ` · ${MYSTERIES[session.set].name}`}.</p>`;
+  const opt = ROSARY_OPTIONS.find(o => o[0] === session.rosary) || ROSARY_OPTIONS[0];
+  return `<p class="hint">Oração em andamento: <b>${opt[1]}</b>.</p>`;
 }
 
-/* --- Terço Mariano (avulso) --- */
+/* --- Terço Mariano (Rosário, avulso) --- */
 function viewTerco() {
   const key = 'terco';
   const session = state.sessions[key];
@@ -669,11 +764,12 @@ function viewTerco() {
   return `${topBar('#inicio', 'Início', 'Terço Mariano')}
   <main class="page" id="main">
     <h1 tabindex="-1">Terço Mariano</h1>
-    <p class="subtitle">Cinco mistérios, um de cada vez. O aplicativo conta as contas por você.</p>
+    <p class="subtitle">O Rosário, com cinco mistérios. O aplicativo conta as contas por você.</p>
+    <p class="note">Este é o Rosário tradicional, uma devoção diferente do <a href="#terco-medalha">Terço da Medalha Milagrosa</a>.</p>
     ${ORNAMENT}
     ${session
-      ? `<p class="hint">Terço em andamento: <b>${session.rosary === 'jaculatoria' ? 'Terço da Medalha' : 'Terço tradicional'}</b> · ${MYSTERIES[session.set].name}.</p>`
-      : rosaryChoice('tercoRosary', TERCO_OPTIONS, 'Como rezar') + mysterySelector(selected, auto)}
+      ? `<p class="hint">Terço em andamento · ${MYSTERIES[session.set].name}.</p>`
+      : mysterySelector(selected, auto)}
     <section class="card">
       <h2 class="card-title">${esc(set.name)}</h2>
       <p class="hint">${esc(set.days)}</p>
@@ -683,6 +779,36 @@ function viewTerco() {
     </section>
     <div class="actions sticky-actions">${actions}</div>
     <p class="hint center">A Jaculatória de Fátima pode ser ativada ou desativada em <a href="#ajustes">Ajustes</a>.</p>
+  </main>`;
+}
+
+/* --- Terço da Medalha Milagrosa (avulso) --- */
+function viewTercoMedalha() {
+  const key = 'tmedalha';
+  const session = state.sessions[key];
+  const actions = session
+    ? `<button class="btn btn-primary btn-block btn-big" data-action="open-session" data-key="tmedalha">CONTINUAR O TERÇO
+        <small>${esc(stepShortName(buildSteps(session)[session.step] || {}, session))}</small></button>
+       <button class="btn btn-text" data-action="restart-session" data-key="tmedalha">Recomeçar o terço do início</button>`
+    : `<button class="btn btn-primary btn-block btn-big" data-action="start-tmedalha">REZAR O TERÇO DA MEDALHA</button>`;
+
+  return `${topBar('#inicio', 'Início', 'Terço da Medalha')}
+  <main class="page" id="main">
+    <h1 tabindex="-1">Terço da Medalha Milagrosa</h1>
+    <p class="subtitle">Terço de Nossa Senhora das Graças. Cinco dezenas, sem mistérios.</p>
+    ${ORNAMENT}
+    <section class="card">
+      <h2 class="card-title">Como se reza</h2>
+      <ol class="struct-list">
+        <li><b>Na cruz:</b> Sinal da Cruz e oração inicial.</li>
+        <li><b>Primeira conta grande:</b> Pai-Nosso.</li>
+        <li><b>Três contas pequenas:</b> “Ó Maria concebida sem pecado, rogai por nós que recorremos a vós!”, com o pedido da graça.</li>
+        <li><b>Cinco dezenas.</b> Em cada conta grande: “Nossa Senhora das Graças, eu espero e confio em Vossa poderosa intercessão. Valei-me nesta aflição.” Em cada uma das dez contas pequenas: “Nossa Senhora das Graças, alcançai do Coração de Jesus a graça que tanto preciso.”</li>
+        <li><b>Na medalha:</b> Súplica a Nossa Senhora das Graças, silêncio para pedir a graça e oração final.</li>
+      </ol>
+    </section>
+    <p class="note">Devoção popular, sem texto aprovado pela Igreja. Só a jaculatória “Ó Maria concebida sem pecado” vem da medalha. Existem pequenas variações entre as fontes; aqui está a versão mais difundida. Não é o Rosário e não substitui o <a href="#terco">Terço Mariano</a>.</p>
+    <div class="actions sticky-actions">${actions}</div>
   </main>`;
 }
 
@@ -713,7 +839,8 @@ function viewFlow(key) {
 
   const context = session.mode === 'novena'
     ? `Dia ${session.day} de 9 · ${DAYS[session.day - 1].title}`
-    : `Terço · ${MYSTERIES[session.set].name}`;
+    : (session.mode === 'tmedalha' ? 'Terço da Medalha Milagrosa' : `Terço · ${MYSTERIES[session.set].name}`);
+  const beadTag = step.bead ? `<p class="bead-where">${esc(step.bead)}</p>` : '';
 
   let body = '';
   let primary = '';
@@ -726,6 +853,7 @@ function viewFlow(key) {
   if (step.kind === 'prayer') {
     const lines = step.custom || PRAYERS[step.p].text;
     body = `<p class="eyebrow">${esc(step.section)}</p>
+      ${beadTag}
       <h1 tabindex="-1">${esc(stepTitle(step))}</h1>
       <div class="prayer-text">${renderPrayerText(lines)}</div>`;
     primary = nextBtn;
@@ -748,19 +876,21 @@ function viewFlow(key) {
       const lab = step.labels ? `<span class="bead-label">${step.labels[i - 1]}</span>` : '';
       beads += `<li><button class="bead ${cls}" data-action="set-count" data-n="${i}" aria-label="${unit} ${i}${i <= count ? ', rezada' : ''}" aria-pressed="${i <= count}">${i}</button>${lab}</li>`;
     }
-    const heading = complete
-      ? (step.total === 10 ? 'Dezena completa' : 'Três Ave-Marias rezadas')
-      : `${unit} ${count + 1} de ${step.total}`;
+    const heading = complete ? step.doneText : `${unit} ${count + 1} de ${step.total}`;
+    const countLines = step.also
+      ? [...PRAYERS[step.p].text, '(Depois de cada Ave-Maria, a jaculatória:)', ...PRAYERS[step.also].text]
+      : PRAYERS[step.p].text;
     body = `<p class="eyebrow">${esc(step.section)}</p>
+      ${beadTag}
       <h1 tabindex="-1">${esc(step.title)}</h1>
       ${step.intro ? `<p class="intro">${esc(step.intro)}</p>` : ''}
       <p class="count-status" aria-live="polite">${heading}</p>
-      <ol class="beads beads-${step.total}" aria-label="Contador de Ave-Marias">${beads}</ol>
+      <ol class="beads beads-${step.total}" aria-label="Contador de contas">${beads}</ol>
       <div class="count-tools">
         <button class="btn btn-text" data-action="undo-count" ${count ? '' : 'disabled'}>Desfazer a última</button>
         ${!complete ? `<button class="btn btn-text" data-action="next">Avançar etapa ›</button>` : ''}
       </div>
-      <div class="prayer-text ${complete ? 'muted-text' : ''}">${renderPrayerText(PRAYERS[step.p].text)}</div>`;
+      <div class="prayer-text ${complete ? 'muted-text' : ''}">${renderPrayerText(countLines)}</div>`;
     primary = complete
       ? nextBtn
       : `<button class="btn btn-primary btn-big grow" data-action="count" aria-label="Rezei: ${unit} ${count + 1} de ${step.total}">REZEI ✓<small>${unit} ${count + 1} de ${step.total}</small></button>`;
@@ -769,8 +899,8 @@ function viewFlow(key) {
     const ints = state.intentions;
     body = `<p class="eyebrow">${esc(step.section)}</p>
       <h1 tabindex="-1">Intenção do dia</h1>
-      <p class="intro">Apresente com calma a graça que deseja alcançar. Depois da súplica, reze as três Ave-Marias.</p>
-      <section class="card card-accent"><h2 class="card-title">${esc(DAYS[session.day - 1].title)}</h2><p>${esc(DAYS[session.day - 1].intention)}</p></section>
+      <p class="intro">Apresente com calma a graça que deseja alcançar. Você vai pedi-la nas orações a seguir.</p>
+      <section class="card card-accent"><h2 class="card-title">${esc(DAYS[session.day - 1].title)}</h2><p>${esc(DAYS[session.day - 1].intention)}</p><p class="note">Sugestão do aplicativo, não faz parte das orações tradicionais.</p></section>
       <section class="card">
         <label class="card-title" for="personal">Minha intenção pessoal <span class="optional">(opcional)</span></label>
         <textarea id="personal" rows="3" data-input="personal" data-day="${session.day}" placeholder="Escreva, se quiser.">${esc(st.personal)}</textarea>
@@ -805,10 +935,10 @@ function viewFlow(key) {
 
 /* --- Conclusão --- */
 function viewDone(which) {
-  if (which === 'terco') {
+  if (which === 'terco' || which === 'tmedalha') {
     return `<main class="page done-page" id="main">
       ${ORNAMENT}
-      <h1 tabindex="-1">Terço concluído</h1>
+      <h1 tabindex="-1">${which === 'tmedalha' ? 'Terço da Medalha concluído' : 'Terço concluído'}</h1>
       <p class="done-message">Obrigado por este momento de oração. Que Nossa Senhora acompanhe você.</p>
       <div class="actions"><a class="btn btn-primary btn-block btn-big" href="#inicio">VOLTAR AO INÍCIO</a></div>
     </main>`;
@@ -879,7 +1009,7 @@ function viewIntentions() {
   return `${topBar('#inicio', 'Início', 'Minhas intenções')}
   <main class="page" id="main">
     <h1 tabindex="-1">Minhas intenções</h1>
-    <p class="subtitle">Um espaço privado. Tudo fica salvo apenas neste aparelho.</p>
+    <p class="subtitle">${EMBED ? 'Um espaço privado. Só você vê o que escrever aqui.' : 'Um espaço privado. Tudo fica salvo apenas neste aparelho.'}</p>
     <section class="card">
       <h2 class="card-title">Nova intenção</h2>
       <div class="segmented" role="radiogroup" aria-label="Tipo de intenção">
@@ -958,7 +1088,7 @@ function viewPrayers() {
       <ol class="mystery-list">${s.items.map((m, i) => `<li><span class="m-ord">${ORDINALS[i]}</span> ${esc(m.title)} <span class="hint">(${esc(m.ref)})</span></li>`).join('')}</ol>
     </article>`;
   }).join('');
-  const days = DAYS.map(d => `<li><b>Dia ${d.n} — ${esc(d.title)}.</b> ${esc(d.intention)}<br><i>Meditação: ${esc(d.meditationTitle)}.</i> ${esc(d.meditation)}</li>`).join('');
+  const days = DAYS.map(d => `<li><b>Dia ${d.n} — ${esc(d.title)}.</b> ${esc(d.intention)}<br><i>Meditação · ${esc(d.meditationTitle)}.</i> ${esc(d.meditation)}</li>`).join('');
 
   return `${topBar('#inicio', 'Início', 'Orações')}
   <main class="page prayers-page" id="main">
@@ -967,19 +1097,29 @@ function viewPrayers() {
     ${EMBED ? '' : '<div class="actions no-print"><button class="btn btn-secondary btn-block" data-action="print">Imprimir as orações</button></div>'}
     ${ORNAMENT}
     <section class="card order-card">
-      <h2 class="card-title">Como rezar cada dia</h2>
+      <h2 class="card-title">Como rezar cada dia da novena</h2>
       <ol class="order-list">
-        <li>Sinal da Cruz</li><li>Invocação ao Espírito Santo</li><li>Oferecimento do Terço</li><li>Credo</li>
-        <li>Pai-Nosso</li><li>Três Ave-Marias</li><li>Glória ao Pai</li>
-        <li>Cinco dezenas: anúncio do mistério, Pai-Nosso, dez Ave-Marias (ou dez vezes a jaculatória “Ó Maria concebida sem pecado”, no terço da Medalha), Glória ao Pai e Jaculatória de Fátima</li>
-        <li>Salve-Rainha</li><li>Ato de contrição</li><li>Meditação do dia</li><li>Súplica a Nossa Senhora</li>
-        <li>Três Ave-Marias e a jaculatória “Ó Maria concebida sem pecado”</li>
-        <li>Oração final</li><li>Sinal da Cruz</li>
+        <li>Sinal da Cruz</li><li>Invocação ao Espírito Santo</li><li>Ato de contrição</li>
+        <li>Meditação do dia</li><li>Intenção do dia</li>
+        <li>Terço da Medalha Milagrosa (abaixo)</li>
+        <li>Súplica a Nossa Senhora das Graças, na medalha do terço</li>
+        <li>Glória ao Pai</li><li>Louvado seja Nosso Senhor Jesus Cristo! Salve Maria Imaculada!</li><li>Sinal da Cruz</li>
       </ol>
-      <p class="hint">O terço é opcional. Na tela de cada dia você escolhe: só a novena (sem os itens 3 a 9), novena com terço ou novena com o terço da Medalha.</p>
+      <p class="hint">Se preferir rezar só a novena, o terço é substituído pela Súplica e por três Ave-Marias, cada uma seguida de “Ó Maria concebida sem pecado”.</p>
+    </section>
+    <section class="card order-card">
+      <h2 class="card-title">Terço da Medalha Milagrosa</h2>
+      <ol class="struct-list">
+        <li><b>Na cruz:</b> Sinal da Cruz e oração inicial.</li>
+        <li><b>Primeira conta grande:</b> Pai-Nosso.</li>
+        <li><b>Três contas pequenas:</b> “Ó Maria concebida sem pecado, rogai por nós que recorremos a vós!”</li>
+        <li><b>Cinco dezenas:</b> conta grande com a invocação “Nossa Senhora das Graças, eu espero e confio…”; dez contas pequenas com “Nossa Senhora das Graças, alcançai do Coração de Jesus a graça que tanto preciso.”</li>
+        <li><b>Na medalha:</b> Súplica a Nossa Senhora das Graças e oração final.</li>
+      </ol>
+      <p class="note">Devoção popular, sem texto aprovado pela Igreja. É diferente do Rosário (Terço Mariano), com seus mistérios.</p>
     </section>
     ${prayers}
-    <h2 class="section-title">Mistérios do Rosário</h2>
+    <h2 class="section-title">Mistérios do Rosário (Terço Mariano)</h2>
     ${mysteries}
     <h2 class="section-title">Os nove dias</h2>
     <ol class="print-days">${days}</ol>
@@ -1008,7 +1148,9 @@ function viewSettings() {
       <p class="hint">Apaga o progresso dos nove dias e recomeça do Dia 1. Suas intenções salvas são mantidas.</p>
       <button class="btn btn-secondary btn-block" data-action="reset-novena">Reiniciar a novena</button>
     </section>
-    <p class="hint center">Seus dados ficam somente neste aparelho. Nada é enviado para a internet.</p>
+    <p class="hint center">${EMBED
+      ? 'Seu progresso e suas intenções ficam guardados na sua área privada deste artefato, no Claude. Só você tem acesso, nem quem compartilhou o link vê.'
+      : 'Seus dados ficam somente neste aparelho. Nada é enviado para a internet.'}</p>
   </main>`;
 }
 
@@ -1093,7 +1235,7 @@ function render() {
     case 'dia': html = viewDay(parseInt(arg, 10)); break;
     case 'rezar': html = viewFlow(arg); break;
     case 'concluido': html = viewDone(arg); break;
-    case 'terco': html = viewTerco(); break;
+    case 'terco': html = arg === 'medalha' ? viewTercoMedalha() : viewTerco(); break;
     case 'intencoes': html = viewIntentions(); break;
     case 'oracoes': html = viewPrayers(); break;
     case 'ajustes': html = viewSettings(); break;
@@ -1129,7 +1271,7 @@ function startSession(key, mode, day) {
   const set = pendingSet[key] || todaysMysterySet();
   state.sessions[key] = {
     mode, day: day || null, set, step: 0, counts: {},
-    rosary: mode === 'novena' ? state.settings.rosary : state.settings.tercoRosary,
+    rosary: mode === 'novena' ? state.settings.rosary : (mode === 'tmedalha' ? 'medalha' : 'ave'),
     startedAt: new Date().toISOString(), updatedAt: new Date().toISOString()
   };
   delete pendingSet[key];
@@ -1170,7 +1312,7 @@ function finishSession(key) {
     location.hash = `#concluido-${session.day}`;
   } else {
     save();
-    location.hash = '#concluido-terco';
+    location.hash = session && session.mode === 'tmedalha' ? '#concluido-tmedalha' : '#concluido-terco';
   }
 }
 
@@ -1231,6 +1373,7 @@ async function handleAction(btn) {
     case 'resume': goResume(); break;
     case 'start-day': startSession('d' + btn.dataset.day, 'novena', parseInt(btn.dataset.day, 10)); break;
     case 'start-terco': startSession('terco', 'terco'); break;
+    case 'start-tmedalha': startSession('tmedalha', 'tmedalha'); break;
     case 'open-session':
       state.lastActive = btn.dataset.key; save();
       location.hash = `#rezar-${btn.dataset.key}`; break;
@@ -1418,6 +1561,7 @@ function init() {
   });
 
   render();
+  initCloud();
 
   if (!EMBED && 'serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', () => {
@@ -1427,4 +1571,5 @@ function init() {
 }
 
 document.addEventListener('DOMContentLoaded', init);
+
 

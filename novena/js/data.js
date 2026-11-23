@@ -83,10 +83,10 @@ const PRAYERS = {
     ]
   },
   suplica: {
-    title: 'Súplica a Nossa Senhora',
+    title: 'Súplica a Nossa Senhora das Graças',
     text: [
       'Ó Imaculada Virgem Mãe de Deus e nossa Mãe, ao contemplar-vos de braços abertos derramando graças sobre os que vos pedem, cheios de confiança na vossa poderosa intercessão, inúmeras vezes manifestada pela Medalha Milagrosa, embora reconhecendo a nossa indignidade por causa de nossas inúmeras culpas, acercamo-nos de vossos pés para vos expor, durante essa oração, as nossas mais prementes necessidades.',
-      '(Momento de silêncio e de pedir a graça desejada.)',
+      '(Momento de silêncio. Segure a medalha, se tiver uma, e peça a graça desejada.)',
       'Concedei, pois, ó Virgem da Medalha Milagrosa, este favor que confiantes vos solicitamos, para maior glória de Deus, engrandecimento do vosso nome, e o bem de nossas almas. E para melhor servirmos ao Vosso Divino Filho, inspirai-nos profundo ódio ao pecado e dai-nos coragem de nos afirmar sempre verdadeiros cristãos. Amém.'
     ]
   },
@@ -96,18 +96,37 @@ const PRAYERS = {
       'Ó Maria concebida sem pecado, rogai por nós que recorremos a vós!'
     ]
   },
-  final: {
-    title: 'Oração final',
+  medInicial: {
+    title: 'Oração inicial do Terço da Medalha',
     text: [
-      'Santíssima Virgem, eu reconheço e confesso vossa Santa e Imaculada Conceição, pura e sem mancha. Ó puríssima Virgem Maria, por vossa Conceição Imaculada e gloriosa prerrogativa de Mãe de Deus, alcançai-me de vosso amado Filho a humildade, caridade, obediência, castidade, santa pureza de coração, de corpo e espírito; alcançai-me a perseverança na prática do bem, uma santa vida, uma boa morte e a graça de (pede-se uma graça) que peço com toda a confiança. Amém.'
+      'Jesus, eu creio, espero e confio em Vós. Concedei-nos, pela poderosa intercessão de Vossa Santíssima Mãe, a quem invocamos com o título de Nossa Senhora das Graças, os bens necessários para a nossa paz, a cura do corpo e da alma e a proteção para a nossa família. Amém.'
+    ]
+  },
+  invGrande: {
+    title: 'Invocação a Nossa Senhora das Graças',
+    text: [
+      'Nossa Senhora das Graças, eu espero e confio em Vossa poderosa intercessão. Valei-me nesta aflição.'
+    ]
+  },
+  invPequena: {
+    title: 'Invocação ao Coração de Jesus',
+    text: [
+      'Nossa Senhora das Graças, alcançai do Coração de Jesus a graça que tanto preciso.'
+    ]
+  },
+  saudacoes: {
+    title: 'Saudações finais',
+    text: [
+      'Louvado seja Nosso Senhor Jesus Cristo!',
+      'Salve Maria Imaculada!'
     ]
   }
 };
 
-/* Ordem em que as orações aparecem na página "Todas as orações" */
+/* Ordem das orações na página "Todas as orações" (revisão v2: terço da Medalha próprio, sem Rosário) */
 const PRAYER_ORDER = [
-  'sinal', 'espirito', 'oferecimento', 'credo', 'painosso', 'avemaria',
-  'gloria', 'jaculatoria', 'salve', 'contricao', 'suplica', 'jacmaria', 'final'
+  'sinal', 'espirito', 'contricao', 'medInicial', 'painosso', 'jacmaria', 'invGrande', 'invPequena',
+  'suplica', 'gloria', 'saudacoes', 'avemaria', 'oferecimento', 'credo', 'jaculatoria', 'salve'
 ];
 
 const DAYS = [
@@ -178,7 +197,7 @@ const DAYS = [
     reflection: 'Depois das aparições, Santa Catarina passou cerca de 46 anos em silêncio, servindo os idosos de um asilo e fazendo tarefas simples. Quase ninguém sabia que era ela a vidente da medalha. Perseverar é ser fiel nas pequenas coisas de cada dia. Se hoje está difícil, você chegou até aqui.',
     intention: 'Peço força para enfrentar as dificuldades e perseverança para não desistir do bem.',
     /* Meditação tradicional da novena da Medalha Milagrosa */
-    meditationTitle: 'Súplica',
+    meditationTitle: 'Súplica à Rainha',
     meditation: 'Ó Virgem Milagrosa, Rainha Excelsa Imaculada Senhora, sede minha advogada, meu refúgio e asilo nesta terra, meu consolo nas tristezas e aflições, minha fortaleza e advogada na hora da morte.'
   },
   {
@@ -188,7 +207,7 @@ const DAYS = [
     reflection: 'Catarina viu raios de luz saindo das mãos de Nossa Senhora: eram as graças derramadas sobre quem as pede. Algumas pedras dos anéis não brilhavam. Segundo o seu relato, eram as graças que as pessoas se esquecem de pedir. Agradeça hoje pelas graças recebidas, e não tenha medo de pedir.',
     intention: 'Agradeço a Deus por todas as graças recebidas, as que percebi e as que ainda não percebi.',
     /* Meditação tradicional da novena da Medalha Milagrosa */
-    meditationTitle: 'Súplica',
+    meditationTitle: 'Súplica à Virgem Imaculada',
     meditation: 'Ó Virgem Imaculada da Medalha Milagrosa, fazei com que esses raios luminosos que irradiam de vossas mãos virginais iluminem minha inteligência para melhor conhecer o bem e abrasem meu coração, vivos sentimentos de fé, esperança e caridade.'
   },
   {
@@ -198,7 +217,7 @@ const DAYS = [
     reflection: 'Na aparição de 27 de novembro de 1830, Nossa Senhora segurava um pequeno globo dourado e o oferecia a Deus: o mundo inteiro e cada pessoa. Hoje, entregue pelas mãos dela tudo o que foi rezado nestes nove dias, e agradeça pelo caminho percorrido.',
     intention: 'Entrego a Deus, pelas mãos de Nossa Senhora das Graças, todas as intenções desta novena, e agradeço por cada dia de oração.',
     /* Meditação tradicional da novena da Medalha Milagrosa */
-    meditationTitle: 'Súplica',
+    meditationTitle: 'Súplica à Mãe e Rainha',
     meditation: 'Ó Mãe Imaculada, fazei com que a cruz de vossa Medalha brilhe sempre diante de meus olhos, suavize as penas da vida presente e conduza-me à vida eterna.'
   }
 ];
@@ -210,6 +229,7 @@ const ABOUT = [
   { h: 'O verso da medalha', p: 'A letra M unida a uma cruz, os Sagrados Corações de Jesus e de Maria e doze estrelas ao redor.' },
   { h: 'Por que “Milagrosa”', p: 'As primeiras medalhas foram cunhadas em 1832. Por causa das muitas graças, curas e conversões atribuídas a ela, o povo passou a chamá-la de Medalha Milagrosa.' },
   { h: 'Santa Catarina Labouré', p: 'Catarina guardou silêncio sobre as aparições durante quase toda a vida e serviu os idosos com simplicidade. Morreu em 31 de dezembro de 1876 e foi canonizada em 1947.' },
+  { h: 'O Terço da Medalha Milagrosa', p: 'É uma devoção popular, sem texto aprovado pela Igreja e sem autor conhecido. Só a jaculatória “Ó Maria concebida sem pecado” vem da própria medalha, de 1830. O Terço da Medalha não é o Rosário: não tem mistérios e não usa Ave-Marias nas dezenas. As invocações aqui seguem a versão mais difundida em português. Existem variações menores de uma fonte para outra.' },
   { h: 'A festa', p: 'A memória de Nossa Senhora da Medalha Milagrosa, ou Nossa Senhora das Graças, é celebrada em 27 de novembro. Por tradição, muitas pessoas rezam a novena de 18 a 26 de novembro, mas ela pode ser rezada em qualquer época do ano.' }
 ];
 
@@ -273,6 +293,8 @@ const WEEKDAY_MYSTERY = ['gloriosos', 'gozosos', 'dolorosos', 'gloriosos', 'lumi
 const WEEKDAY_NAMES = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 
 const ORDINALS = ['1º', '2º', '3º', '4º', '5º'];
+const ORDF = ['1ª', '2ª', '3ª', '4ª', '5ª'];
 
 const COMPLETION_MESSAGE = 'Você concluiu mais um dia da sua novena. Que este momento de oração fortaleça sua fé.';
+
 

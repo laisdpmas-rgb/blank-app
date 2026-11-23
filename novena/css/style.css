@@ -303,6 +303,15 @@ body.in-flow { background: var(--bg); }
 .prayer-text .vr b { color: var(--gold); font-family: var(--sans); font-size: .85em; }
 .prayer-text .rubric { font-family: var(--sans); font-size: .85rem; font-style: italic; color: var(--muted); }
 .prayer-text.muted-text { opacity: .55; }
+.bead-where {
+  display: inline-block; margin: 0 0 .7rem; padding: .2rem .75rem; border-radius: 99px;
+  background: var(--gold-soft); color: var(--ink-soft); font-size: .82rem; font-weight: 600; letter-spacing: .02em;
+}
+.note { font-size: .88rem; color: var(--muted); font-style: italic; }
+.struct-list { margin: .3rem 0 0; padding-left: 1.2rem; line-height: 1.55; }
+.struct-list li { margin: 0 0 .45rem; }
+.struct-list b { color: var(--blue); }
+.home-links a:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .flow-nav {
   position: sticky; bottom: 0; z-index: 5; display: flex; gap: .6rem; align-items: stretch;
@@ -439,7 +448,8 @@ body.in-flow { background: var(--bg); }
 
 @media (min-width: 700px) {
   .page { padding-left: 1.5rem; padding-right: 1.5rem; }
-  .home-links { grid-template-columns: repeat(4, 1fr); }
+  .home-links { grid-template-columns: repeat(5, 1fr); }
+  .home-links a:last-child:nth-child(odd) { grid-column: auto; }
   .flow-nav { max-width: 40rem; margin: 0 auto; width: 100%; }
 }
 
@@ -463,3 +473,4 @@ body.in-flow { background: var(--bg); }
   .flow-body { padding-left: 1rem; padding-right: 1rem; }
   .tracker li { font-size: .6rem; }
 }
+

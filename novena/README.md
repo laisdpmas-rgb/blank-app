@@ -48,6 +48,11 @@ As orações estão nas versões tradicionais em português do Brasil. Cada dia 
 
 ---
 
+## Onde ficam os dados
+
+- **App instalável (pasta `novena/`)**: tudo fica só no aparelho, no armazenamento do navegador.
+- **Artefato do Claude**: o navegador do visualizador às vezes apaga esse armazenamento entre uma abertura e outra (principalmente no app do celular). Por isso o artefato guarda também uma cópia na área privada de cada pessoa (`data/users/<id>` do banco do artefato), que só ela lê. Ao abrir, as duas cópias são juntadas: a mais recente vence, e um dia concluído nunca se perde.
+
 ## Arquivos
 
 ```
