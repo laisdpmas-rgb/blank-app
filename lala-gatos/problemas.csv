@@ -1,0 +1,31 @@
+﻿ID,Problema real do tutor,Categoria,Tipo de evidência,Fonte,Ângulo de conteúdo,Tema ligado no banco
+PR-01,Gato faz xixi fora da caixa,Comportamento,Ciência/Opinião,https://researchonline.ljmu.ac.uk/id/eprint/28509/3/Multifactorial%20drivers%20of%20house-soiling%20behaviour%20in%20domestic%20cats%20%28Felis%20catus%29-effects%20of%20social%20environment%2C%20management%2C%20care%20and%20health.pdf,"Checklist ambiental: tamanho, local, limpeza, areia",Caixa de areia
+PR-02,Gato arranha o sofá mesmo com arranhador,Comportamento,Imprensa BR,https://catracalivre.com.br/noticias/gato-continua-arranhando-o-sofa-mesmo-tendo-arranhador-e-o-problema-pode-ser-o-lugar-escolhido-para-o-acessorio/,Posição e tipo do arranhador,Arranhadura
+PR-03,Não posso furar a parede,Gatificação,Experiência de usuários,https://reddit.sudovanilla.org/r/Catification,Sistemas sem furo,Aluguel
+PR-04,Prateleira que o gato não usa,Gatificação,Hipótese editorial,A coletar,Desenhar circuito antes de comprar,Circuito vertical
+PR-05,Gato idoso parou de subir,Gatificação,Experiência de usuários,https://reddit.sudovanilla.org/r/Catification,Rampas e degraus baixos,Gato idoso
+PR-06,Conflito silencioso entre gatos,Comportamento,Ciência,https://pmc.ncbi.nlm.nih.gov/articles/PMC11292941/,Guarda de corredor,Conflito
+PR-07,Medo de queda na varanda,Segurança,Opinião profissional,https://www.petscare.com/news/post/prevent-cat-falls-windows-balconies,Rede e tela corretas,Proteção
+PR-08,Gato que morde a mão,Comportamento,Opinião profissional,A coletar,Redirecionar com brinquedo,Mordida
+PR-09,Carinho que termina em arranhão,Comportamento,Ciência,https://www.adelaide.edu.au/newsroom/news/list/2025/11/11/cats-hard-to-read-people-missing-distress-signals,Consentimento e sinais,Contato
+PR-10,Gato acorda de madrugada,Comportamento,Opinião profissional,A coletar,Rotina de caça-comida-sono,Noite
+PR-11,Caixa de areia feia na sala,Gatificação,Imprensa,https://www.domino.com/content/pinterest-cat-home-design-trend/,Móvel que não prejudica o uso,Caixa de areia
+PR-12,Casa com 5 gatos fica bagunçada,Cultura do tutor,Hipótese editorial,A coletar,Zonas e pontos de fuga,Multigato
+PR-13,Alimentador com gato guloso,Produtos,Hipótese editorial,A coletar,Alimentador em multigato,Alimentador automático
+PR-14,Produto viral que gato ignora,Produtos,Mercado/imprensa,https://filmdaily.co/news/test-viral-cat-products-now-say-meow-to-cat-videos/,Teste com cinco gatos,Brinquedo
+PR-15,Gato esconde-se e ninguém entende,Comportamento,Opinião profissional,A coletar,Esconderijo como bem-estar,Esconderijo
+PR-16,Gato idoso mia à noite,Saúde,Opinião profissional,A coletar,O que observar e quando ir ao vet,Gato idoso
+PR-17,Gato com excesso de peso,Saúde,Opinião profissional,A coletar,Movimento em casa,Obesidade
+PR-18,Gatos novos brigando,Comportamento,Opinião profissional,A coletar,Introdução gradual,Novo gato
+PR-19,Gato vê outro gato fora e ataca em casa,Comportamento,Opinião profissional,A coletar,Agressão redirecionada,Agressão redirecionada
+PR-20,Plantas e decoração tóxicas,Gatificação,Opinião profissional,A coletar,Checagem de toxicidade,Decoração segura
+PR-21,Mudança de casa estressa o gato,Comportamento,Opinião profissional,A coletar,Checklist de mudança,Mudança
+PR-22,Fogos de Réveillon,Comportamento,Opinião profissional,A coletar,Esconderijo preparado,Barulho
+PR-23,Cozinha insegura para gato,Gatificação,Imprensa,https://www.archdaily.com/978854/cat-furniture-more-comfort-and-health-for-felines-at-home,Fechar o acesso ao fogão,Cozinha
+PR-24,Gato rejeita água do pote,Saúde,Opinião profissional,A coletar,Posição da água,Hidratação
+PR-25,Primeiro gato: o que comprar?,Cultura do tutor,Mercado/imprensa,https://www.itatiaia.com.br/pets-e-animais/nao-compre-adote-50-dos-gatos-chegam-aos-lares-por-adocao/,Lista mínima de 7 dias,Primeira viagem
+PR-26,Gasto alto com gato,Cultura do tutor,Hipótese editorial,A coletar,Cortar sem prejudicar,Economia
+PR-27,Cama de janela mal posicionada,Gatificação,Opinião profissional,https://pubmed.ncbi.nlm.nih.gov/19857853/,Entender o que o gato olha,Janela
+PR-28,Gato não gosta de colo,Comportamento,Ciência,https://www.adelaide.edu.au/newsroom/news/list/2025/11/11/cats-hard-to-read-people-missing-distress-signals,Pausa de 3 segundos,Consentimento
+PR-29,Móvel destruído por unha,Gatificação,Hipótese editorial,A coletar,Teste de revestimento,Materiais
+PR-30,Pelo em tudo,Produtos,Mercado/imprensa,https://www.buzzfeed.com/jenae_sitzes/cat-tiktok-products,Rotina e ferramenta,Pelos
