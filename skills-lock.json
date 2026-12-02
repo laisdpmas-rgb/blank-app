@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "remove-ai-watermarks": {
+      "commit": "928ebf07437b22c3df4b46d66beca2865d77673c",
+      "computedHash": "fc895bca0be4640ebc25dc03b1079d7357bc2b145343cee9239badbf222928d8",
+      "skillPath": "skills/remove-ai-watermarks/SKILL.md",
+      "source": "wiltodelta/remove-ai-watermarks",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
