@@ -189,6 +189,32 @@ Feitos com a `tt-hook-scripter` (perfil de voz ainda vazio, regras genéricas). 
 
 Regras usadas: a fala e o texto na tela nunca repetem as mesmas palavras (muita gente assiste sem som); nenhuma fala começa com "oi gente"; no 32 não há promessa de benefício nem "todos gostaram". Com publi ou comissão, avise e use a marcação de conteúdo comercial.
 
+## 3c. Legendas prontas: lote da semana 1
+
+Feitas com a `tt-caption-writer` (perfil de voz vazio, regras genéricas). Nada foi publicado: são para colar no app. Todas ficam muito abaixo de 2.200 caracteres. Cada uma abre com uma pergunta fácil de responder e nenhuma repete a fala do gancho.
+
+| # | Legenda | Hashtags |
+|---|---|---|
+| 7 | Qual é o destruidor oficial da sua casa? 😹 O Simba assumiu o posto aqui. | #gatos #tutoradegatos #vidacomgato #gatostiktok |
+| 1 | Que horas o seu gato te acorda? Aqui é às [hora real] e ninguém pede licença. | #gatos #tutoradegatos #vidacomgato #gateiros |
+| 11 | Você deixaria? O sofá já está de saída, então o Simba segue com liberdade total. | #gatos #tutoradegatos #arquitetura #casacomgatos |
+| 15 | O seu gato usa o arranhador ou prefere o sofá? Aqui o sofá ganha. | #gatos #arranhador #casacomgatos #tutoradegatos |
+| 24 | Quem acompanha você até o banheiro? Aqui tem plateia. 😹 | #gatos #sóquemtemgatoentende #vidacomgato #gatostiktok |
+| 22 | Qual é o horário da corrida de madrugada na sua casa? | #gatos #zoomies #sóquemtemgatoentende #tutoradegatos |
+| 32 | Meus cinco gatos e o petisco da Wanpy: o resultado está no vídeo. O seu gosta? | #gatos #wanpy #petiscoparagatos #tutoradegatos |
+| 3 | Quantas vezes por dia você limpa a caixa de areia? Sem mentir. | #gatos #caixadeareia #vidacomgato #gateiros |
+
+**Configurações (padrão para os 8):** visível para todos, comentários ligados, dueto e stitch desligados, sem marcação comercial.
+
+**Exceção, vídeo 32 (Wanpy):**
+- Se recebeu o produto, tem comissão ou parceria: ligue "conteúdo comercial" e "conteúdo de marca" no TikTok e escreva "publi" ou "afiliada" na legenda.
+- Se for compra sua sem ganho nenhum, pode manter o padrão. Na dúvida, avise.
+
+**Avisos:**
+- Troque o [hora real] da legenda 1 pelo mesmo horário do gancho, ou corte a frase.
+- Em agendador ou Publora, as chaves de comentário, dueto e stitch podem sair invertidas. Teste antes com rascunho "só eu".
+- Apps ainda não revisados pelo TikTok postam sempre como privado. Postando direto no app, nada disso se aplica.
+
 ---
 
 ## 4. O que não foi feito
