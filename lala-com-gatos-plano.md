@@ -123,6 +123,23 @@ Para ideias simples, de produto e de "só tutor entende": gancho em 2 s, 1 fala 
 
 **Antes (10 min, uma vez):** `adhd-productivity:braindump` com a lista de assuntos, depois `tt-hook-scripter` para o gancho de cada um. Não precisa de roteiro completo: só gancho, 2 a 3 pontos e CTA, em um cartão por vídeo.
 
+**Passo semanal de buscas (5 min, antes de montar o lote):**
+1. No TikTok, abra "Informações de pesquisas para criadores" e use o filtro "Lacuna de conteúdo" (buscas com muita procura e pouco vídeo).
+2. Salve **no máximo 2** buscas ligadas a gatos, tutora, casa ou compras para pet. Ignore o resto (templates, viagem etc.). Não decida mais do que isso.
+3. Encaixe cada busca em um cartão do lote usando a tabela abaixo. Se não houver encaixe, pule a semana.
+4. Meta: no máximo 2 dos 6 a 10 vídeos da semana nascem dessa tela. O resto vem do banco de ideias.
+
+Tabela de encaixe (baseada na tela de 2026-12-04; os números mudam, então revise a cada semana):
+
+| Busca vista | Pilar | Ideias do banco | Cuidado |
+|---|---|---|---|
+| Rotina de cuidados para gatos (176 mil, +195,3%) | A | 1, 3, 10 | Só rotina. Sem orientação de saúde. |
+| Gatos educados (82,1 mil, ≥1.000%) | B | 11, 14, 15 | Conte o seu caso. Sem dica de comportamento ou adestramento. |
+| Imagens de memes com felinos (95 mil, +433,7%) | C | 21 a 30 | Use o formato "Rápido com cena". |
+| Vlog de compras com economia (277 mil, ≥1.000%) | D | 36, 37 | Avise publi/afiliada. Sem preço nem "corre que acaba". |
+
+**[INFERÊNCIA]** Não sei a janela de tempo dos números da tela nem se "lacuna" garante bom desempenho. Trate como sinal de demanda e confirme com o seu gráfico de retenção.
+
 **Dia da sessão (cerca de 90 min):**
 1. **Fixos, sem pensar:** mesma roupa, mesmo lugar do sofá, mesma luz, celular no tripé na altura dos olhos. Deixe tudo marcado no chão e no celular. Zero decisão visual.
 2. **Aquecimento:** 1 vídeo de teste que você pode apagar.
