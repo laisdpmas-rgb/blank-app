@@ -30,6 +30,8 @@ Isso substitui a composição antiga (rotina, casa, "só tutor entende", produto
 - **"Lina não está disponível para amizades."** Gancho: "Nem todo gato quer companhia. A Lina deixou isso claro." Ligação: refúgios e recursos distribuídos pela casa.
 - **"Minha arquiteta explica: prateleira para gato grande."** Gancho: "Prateleira para gato é uma coisa. Para o Simba, é outra." Ligação: dimensionamento.
 
+Mais ganchos: `lala-com-gatos-ganchos-filtro.md` classifica o banco de 100 e mapeia os 59 aprovados por pilar e por série.
+
 **4. Saúde dos gatos.** O Duque tem gastrite crônica e o Chicho tem FeLV. Não os use como espetáculo nem como gancho, e **não dê opinião veterinária**. Antes de gravar qualquer petisco novo (Wanpy), confirme com o veterinário se o Duque e o Chicho podem provar. Se não puderem, mostre só os gatos que podem. Por isso o cartão 32 deixou de dizer "testei com os cinco".
 
 **5. Voz e produtos.**

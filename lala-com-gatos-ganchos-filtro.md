@@ -51,7 +51,39 @@ Reescreva antes de usar. Motivos e saídas:
 | Pessoal | 037 | 100, 022 |
 | Produto | (só se testou) | 026, 089 |
 
+## Mapa dos 59 aprovados por pilar da marca
+
+Cada gancho aparece uma vez. As porcentagens são as do Brand Profile; a coluna "por lote" é o que cabe nos 8 vídeos semanais (kit, seção 0).
+
+| Pilar | Meta | Por lote | Ganchos aprovados |
+|---|---|---|---|
+| 1. Arquitetura felina | 30% | 2 | 005, 010, 023, 025, 044, 048, 050, 073, 077, 084, 086, 087, 094, 095 |
+| 2. Histórias dos gatos | 25% | 2 | 009, 021, 022, 024, 027, 028, 029, 045, 056, 061, 062, 064, 065, 066, 069, 081, 082, 085, 088, 100 |
+| 2b. Identificação e humor (conta como pilar 2) | | +0 a 1 | 013, 017, 032, 035, 036, 037, 038, 039, 040, 055, 057, 058, 059, 097 |
+| 3. Casa e decoração | 20% | 2 | 004, 033, 046, 090, 096 |
+| 4. Comportamento e enriquecimento | 15% | 1 | 020, 031, 041, 047, 052, 075 |
+| 5. Produtos e soluções | 10% | 1 | 015, 026, 030, 083, 089 (só se testou) |
+
+Cuidados:
+- **033** ("planta em casa com gato"): não diga quais plantas são seguras. Se citar planta, mande conferir com o veterinário.
+- **090** ("como organizo a hora da comida"): só rotina e organização, sem falar de alimentação ou saúde.
+- **045**: só se a lista for sobre ambiente e rotina, não cuidado clínico.
+
+## Séries do Brand Profile com ganchos aprovados
+
+| Série | Ganchos | Exemplo (só fato já relatado, o resto é [colchete]) |
+|---|---|---|
+| São 21h. O Duque decidiu. | 082 | "21h: o momento exato em que o Duque me chama para dormir." |
+| O gigante que se acha filhote | 061, 069, 087 | "Hoje o Simba fez [fato real]." / "[altura real]: a altura em que o Simba prefere ficar." |
+| Catarina aprontou de novo | 061, 065 | "Hoje a Catarina fez [fato real] e eu precisei gravar." |
+| Lina não está disponível para amizades | 024, 086 | "[N] cantos da casa que a Lina escolheu sem eu pedir." (refúgios, pilar 1) |
+| A história do Chicho | 062 | "Quando o Chicho chegou, ele [fato real]. Hoje ele [fato real]." Só com as suas palavras e sem usar a condição de saúde como gancho. |
+| Diário de uma casa com cinco gatos | 021, 084, 100 | "5 gatos, [N] lugares de arranhar: veja a minha casa." |
+| Minha arquiteta explica | 048, 050, 073, 077 | "Não é o sofá, é a falta de lugar para arranhar." |
+| Uma casa pensada para eles | 005, 023, 025, 094 | Só se a mudança ou o erro realmente aconteceu. |
+| O gato aprovou? | 026, 089 | Só com teste real, e com o veterinário consultado antes de qualquer petisco novo para o Duque e o Chicho. |
+
 ## O que não foi verificado
 - Atribuição do banco: o texto cita `rediumvex/viral-hooks-skill` (MIT). Não consegui conferir esse repositório nem a licença.
-- Os ganchos "Usar" continuam dependendo de a Laís confirmar cada fato. Esta classificação é minha, não da skill.
-- Os 59 ganchos aprovados ainda não foram ligados a pilares da marca nem às sementes do Duque, Simba, Catarina e Lina.
+- Os ganchos "Usar" continuam dependendo de a Laís confirmar cada fato. Esta classificação e o mapa por pilar são meus, não da skill.
+- Os exemplos das séries usam só o que o Brand Profile registra (Duque às 21h, Simba grande e barulhento, Catarina arteira, Lina reservada, Chicho resgatado). Nenhum detalhe foi inventado.
