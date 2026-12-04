@@ -162,6 +162,35 @@ Legenda de monetização: **$** = pode virar link de produto ou TikTok Shop; **i
 
 ---
 
+## 3b. Ganchos prontos: lote da semana 1 (8 cartões)
+
+Feitos com a `tt-hook-scripter` (perfil de voz ainda vazio, regras genéricas). Onde aparece [colchete], só a Laís sabe o dado real: horário ou número. Não inventei nenhum. O "5h" do cartão 1 era um chute meu no banco e deve ser trocado pelo horário verdadeiro ou cortado.
+
+| # | Fórmula | Fala (0 a 3 s) | Texto na tela | Primeiro frame |
+|---|---|---|---|---|
+| 7 (A) | T8, história no meio | "Esse é o Simba, e ele está acabando com o meu sofá." | Conheça o destruidor | Simba arranhando, antes de você aparecer |
+| 1 (A) | T5, situação reconhecível | "Meus gatos me acordam às [hora real]. Todo dia." | Despertador: 5 gatos | Você deitada, olhando para a lente, gato na cama |
+| 11 (B) | T6, afirmação direta | "Eu deixo o Simba arranhar o sofá, de propósito." | Sofá com data de saída | Você sentada no sofá marcado |
+| 15 (B) | T4, pergunta que abre um mistério | "Por que meus gatos ignoram o arranhador que eu comprei?" | O sofá venceu | Gato ao lado do arranhador, sem usar |
+| 24 (C) | T5, situação reconhecível | "Fui ao banheiro e tenho plateia." | Privacidade? Nunca. | Gatos na porta, você olhando para a lente |
+| 22 (C) | T8, história no meio | "São [hora real] da manhã e tem uma manada no corredor." | Zoomies noturnos | Corredor escuro, barulho de corrida |
+| 32 (D) | T9, resultado antes do "como" | "Testei o petisco com os cinco. O resultado é esse, sem enfeite." | 5 gatos, 1 pacote | Gatos chegando ao som do pacote |
+| 3 (livre) | T3, número | "Eu limpo a caixa de areia [número real] vezes por dia." | Contando... | Você com a pá na mão |
+
+**Fechamento para o replay** (a última fala volta à primeira):
+- **7:** "...e ele continua arranhando", com Simba de novo no frame inicial.
+- **1:** a hora de novo ("às [hora real], de novo").
+- **11:** termine olhando para o sofá, como no início.
+- **15:** gato em cima do sofá, deixando a pergunta valer.
+- **24:** gatos na porta de novo.
+- **22:** corredor escuro e o mesmo barulho.
+- **32:** pacote fechado.
+- **3:** o número dito de novo.
+
+Regras usadas: a fala e o texto na tela nunca repetem as mesmas palavras (muita gente assiste sem som); nenhuma fala começa com "oi gente"; no 32 não há promessa de benefício nem "todos gostaram". Com publi ou comissão, avise e use a marcação de conteúdo comercial.
+
+---
+
 ## 4. O que não foi feito
 - Os cartões são rascunhos meus. Não sei o que os seus gatos realmente fazem em cada situação. Troque o que não for verdade para você: o vídeo só funciona se for a sua vida real.
 - Não testei nenhum cartão com o público. Os números de retenção só aparecem depois de postar.
