@@ -5,6 +5,40 @@ Nomes entre [colchetes] você preenche. Não inventei fatos sobre os seus gatos 
 
 ---
 
+## 0. Alinhamento ao Brand Profile (prevalece sobre o resto deste arquivo)
+
+O Brand Profile do Lala com Gatos diz que, em conflito com fórmula de viralização, **prevalece o posicionamento da marca**. A primeira versão deste kit foi escrita só com o contexto inicial (identificação) e precisa destes ajustes.
+
+**1. Composição do lote de 8, pelos pilares da marca** (30% arquitetura felina, 25% histórias dos gatos, 20% casa e decoração, 15% comportamento e enriquecimento, 10% produtos):
+
+| Pilar da marca | Vídeos por lote | Ideias do banco que cabem |
+|---|---|---|
+| 1. Arquitetura felina | 2 | 14, 15, 16, 18, 19 |
+| 2. Histórias dos gatos | 2 | 1, 2, 5, 6, 7, 8, 10, 27, 30 e as sementes abaixo |
+| 3. Casa e decoração | 2 | 11, 12, 13, 17, 20 |
+| 4. Comportamento e enriquecimento | 1 | 4, 15 (arranhar), 16 |
+| 5. Produtos e soluções | 1 | 31 a 40, 3, 26 |
+
+Isso substitui a composição antiga (rotina, casa, "só tutor entende", produto). O pilar de produtos fica em no máximo 1 por semana.
+
+**2. Fatos sobre os gatos: só os relatados pela Laís.** Vários cartões do banco descrevem comportamentos que **ninguém me contou** (acordar cedo, plateia no banheiro, corrida de madrugada, derrubar copo, comer só com o outro olhando etc.). O Brand Profile proíbe inventar comportamento. Cartões **1, 2, 4, 9, 16, 21, 22, 23, 24, 25, 28 e 29**: use **só se for verdade na sua casa**; senão, descarte. Hooks e legendas 1, 22 e 24 da semana 1 entram nessa regra.
+
+**3. Sementes de cartão com fatos confirmados** (os detalhes em [colchete] só você sabe):
+- **"São 21h. O Duque decidiu."** Gancho: "São 21h e o Duque já veio me chamar para dormir." Ligação com arquitetura: áreas de descanso e previsibilidade.
+- **"O gigante que se acha filhote."** Gancho: "O Simba é enorme e mia como se fosse filhote." Cena: Simba miando. Ligação: dimensionar estruturas para gato grande (sem citar peso ou raça).
+- **"Catarina aprontou de novo."** Gancho: "A Catarina aprontou de novo: [o que aconteceu de verdade]." Ligação: preparar a casa para um gato ativo.
+- **"Lina não está disponível para amizades."** Gancho: "Nem todo gato quer companhia. A Lina deixou isso claro." Ligação: refúgios e recursos distribuídos pela casa.
+- **"Minha arquiteta explica: prateleira para gato grande."** Gancho: "Prateleira para gato é uma coisa. Para o Simba, é outra." Ligação: dimensionamento.
+
+**4. Saúde dos gatos.** O Duque tem gastrite crônica e o Chicho tem FeLV. Não os use como espetáculo nem como gancho, e **não dê opinião veterinária**. Antes de gravar qualquer petisco novo (Wanpy), confirme com o veterinário se o Duque e o Chicho podem provar. Se não puderem, mostre só os gatos que podem. Por isso o cartão 32 deixou de dizer "testei com os cinco".
+
+**5. Voz e produtos.**
+- Não comece todos os vídeos com pergunta e não repita a mesma fórmula de CTA: alterne pergunta, afirmação e fechamento sem pedido.
+- O Lala com Gatos não é loja nem perfil só de fofura. Produto entra com critério de segurança, nunca "porque está em alta". O passo semanal de buscas vale só para temas que já cabem nos pilares.
+- Publi e afiliado sempre identificados. Nada é publicado automaticamente. Cada vídeo precisa da sua aprovação.
+
+---
+
 ## 1. Padrão de vídeo "Papo de tutora" (elaborado)
 
 **Duração:** 45 a 60 s (teto 75 s). **Variação única "Rápido com cena":** 20 a 30 s.
@@ -63,7 +97,7 @@ TEXTO NA TELA: ______________ (máx. 8 palavras)
 
 ## 2. Rotina da sessão semanal
 
-**Composição fixa do lote de 8:** 2 do pilar A, 2 do B, 2 do C, 1 do D, 1 livre. **Pilar D no máximo 1 a 2 por semana**, para a conta parecer vida real e não anúncio.
+**Composição fixa do lote de 8:** veja a tabela por pilar da marca na seção 0 (2 arquitetura felina, 2 histórias, 2 casa e decoração, 1 comportamento, 1 produtos).
 
 **Antes (10 min, 1 dia antes):**
 1. Escolha os 8 cartões **na ordem da tabela**, sem buscar o melhor. Pegue o próximo livre de cada pilar.
@@ -150,7 +184,7 @@ Legenda de monetização: **$** = pode virar link de produto ou TikTok Shop; **i
 | # | Gancho | Pontos | Cena | CTA | $ |
 |---|---|---|---|---|---|
 | 31 | "Quando eu abro esse pacote, todo mundo aparece." | Abro o pacote / quem chega primeiro / quem fica de fora | Os gatos chegando (Wanpy) | "O seu também aparece?" | $ |
-| 32 | "Testei o petisco com os cinco. Resultado honesto." | Quem adorou / quem ficou indiferente / eu continuo comprando ou não | Cada gato e o petisco | "O seu gosta?" | $ |
+| 32 | "Mostrei o petisco para os gatos. Resultado honesto." | Quem provou (só quem o veterinário liberou) / quem adorou ou ficou indiferente / eu continuo comprando ou não | Cada gato que pôde provar | "O seu gosta?" | $ |
 | 33 | "O gato mais exigente da casa e esse petisco." | Por que ele é exigente / o que ele fez / o veredito | O exigente cheirando | "Qual é o seu mais exigente?" | $ |
 | 34 | "Eu uso o petisco para chamar eles pra brincar." | A brincadeira / quem participa / quem só olha | Brincadeira com petisco | "Como você chama o seu?" | $ |
 | 35 | "Minha gaveta de petiscos virou um problema." | Quantos tem / como eu organizo / o que eu não compro mais | Gaveta aberta | "Como é a sua gaveta?" | $ |
@@ -174,7 +208,7 @@ Feitos com a `tt-hook-scripter` (perfil de voz ainda vazio, regras genéricas). 
 | 15 (B) | T4, pergunta que abre um mistério | "Por que meus gatos ignoram o arranhador que eu comprei?" | O sofá venceu | Gato ao lado do arranhador, sem usar |
 | 24 (C) | T5, situação reconhecível | "Fui ao banheiro e tenho plateia." | Privacidade? Nunca. | Gatos na porta, você olhando para a lente |
 | 22 (C) | T8, história no meio | "São [hora real] da manhã e tem uma manada no corredor." | Zoomies noturnos | Corredor escuro, barulho de corrida |
-| 32 (D) | T9, resultado antes do "como" | "Testei o petisco com os cinco. O resultado é esse, sem enfeite." | 5 gatos, 1 pacote | Gatos chegando ao som do pacote |
+| 32 (D) | T9, resultado antes do "como" | "Mostrei o petisco para os gatos. O resultado é esse, sem enfeite." | O gato aprovou? | Gatos que podem provar chegando ao som do pacote |
 | 3 (livre) | T3, número | "Eu limpo a caixa de areia [número real] vezes por dia." | Contando... | Você com a pá na mão |
 
 **Fechamento para o replay** (a última fala volta à primeira):
@@ -196,13 +230,13 @@ Feitas com a `tt-caption-writer` (perfil de voz vazio, regras genéricas). Nada 
 | # | Legenda | Hashtags |
 |---|---|---|
 | 7 | Qual é o destruidor oficial da sua casa? 😹 O Simba assumiu o posto aqui. | #gatos #tutoradegatos #vidacomgato #gatostiktok |
-| 1 | Que horas o seu gato te acorda? Aqui é às [hora real] e ninguém pede licença. | #gatos #tutoradegatos #vidacomgato #gateiros |
+| 1 | Aqui o despertador tem pelo e não tem botão de soneca. | #gatos #tutoradegatos #vidacomgato #gateiros |
 | 11 | Você deixaria? O sofá já está de saída, então o Simba segue com liberdade total. | #gatos #tutoradegatos #arquitetura #casacomgatos |
 | 15 | O seu gato usa o arranhador ou prefere o sofá? Aqui o sofá ganha. | #gatos #arranhador #casacomgatos #tutoradegatos |
-| 24 | Quem acompanha você até o banheiro? Aqui tem plateia. 😹 | #gatos #sóquemtemgatoentende #vidacomgato #gatostiktok |
-| 22 | Qual é o horário da corrida de madrugada na sua casa? | #gatos #zoomies #sóquemtemgatoentende #tutoradegatos |
-| 32 | Meus cinco gatos e o petisco da Wanpy: o resultado está no vídeo. O seu gosta? | #gatos #wanpy #petiscoparagatos #tutoradegatos |
-| 3 | Quantas vezes por dia você limpa a caixa de areia? Sem mentir. | #gatos #caixadeareia #vidacomgato #gateiros |
+| 24 | Banheiro com plateia: uma rotina que eu não escolhi. 😹 | #gatos #sóquemtemgatoentende #vidacomgato #gatostiktok |
+| 22 | Madrugada com gatos tem trilha sonora própria. | #gatos #zoomies #sóquemtemgatoentende #tutoradegatos |
+| 32 | O gato aprovou? O resultado do petisco da Wanpy está no vídeo. | #gatos #wanpy #petiscoparagatos #tutoradegatos |
+| 3 | Caixa de areia: a tarefa que nunca termina. | #gatos #caixadeareia #vidacomgato #gateiros |
 
 **Configurações (padrão para os 8):** visível para todos, comentários ligados, dueto e stitch desligados, sem marcação comercial.
 
@@ -211,7 +245,7 @@ Feitas com a `tt-caption-writer` (perfil de voz vazio, regras genéricas). Nada 
 - Se for compra sua sem ganho nenhum, pode manter o padrão. Na dúvida, avise.
 
 **Avisos:**
-- Troque o [hora real] da legenda 1 pelo mesmo horário do gancho, ou corte a frase.
+- As legendas 1, 22 e 24 só valem se o comportamento for verdade na sua casa (veja a seção 0). A legenda 1 já não leva horário.
 - Em agendador ou Publora, as chaves de comentário, dueto e stitch podem sair invertidas. Teste antes com rascunho "só eu".
 - Apps ainda não revisados pelo TikTok postam sempre como privado. Postando direto no app, nada disso se aplica.
 
